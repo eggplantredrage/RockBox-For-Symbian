@@ -1,5 +1,5 @@
 ROCKBOX FOR THE NOKIA 6790 SURGE
-Port by Kevin LeBlanc (eggplant48) - Caution Interactive
+Port by Kevin LeBlanc (eggplant48) 
 Test build: music playback + FM radio, with a startup log turned on.
 
 WHAT'S IN THIS FOLDER
