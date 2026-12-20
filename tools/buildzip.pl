@@ -733,6 +733,10 @@ sub runone {
         # Don't include image file in fonts-only package
         undef $target;
     }
+    # the S60 core library is linked into rockbox.exe, not shipped
+    if($target && ($target =~ /\.a\z/)) {
+        undef $target;
+    }
     if($target && ($target !~ /(mod|ajz|wma)\z/i)) {
         # On some targets, the image goes into .rockbox.
         copy("$target", ".rockbox/$target");

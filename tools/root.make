@@ -19,7 +19,7 @@ INCLUDES = -I$(BUILDDIR) -I$(BUILDDIR)/lang $(TARGET_INC)
 DEPFLAGS = -MMD -MP
 
 CFLAGS = $(INCLUDES) $(DEFINES) $(GCCOPTS) $(DEPFLAGS)
-PPCFLAGS = $(filter-out -g -Dmain=SDL_main $(DEPFLAGS),$(CFLAGS)) # cygwin sdl-config fix
+PPCFLAGS = $(filter-out -g -Dmain=SDL_main --include=% $(DEPFLAGS),$(CFLAGS)) # cygwin sdl-config fix; no prefix headers (S60)
 CORE_LDOPTS = $(GLOBAL_LDOPTS)  # linker ops specifically for core build
 
 TOOLS = $(TOOLSDIR)/rdf2binary $(TOOLSDIR)/convbdf \
@@ -182,6 +182,10 @@ else # core
 
   ifneq (,$(findstring psp-homebrew, $(APP_TYPE)))
     include $(ROOTDIR)/packaging/psp/psp.make
+  endif
+
+  ifneq (,$(findstring symbian-s60, $(APP_TYPE)))
+    include $(ROOTDIR)/packaging/symbian/symbian.make
   endif
 
 endif # bootloader

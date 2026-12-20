@@ -22,8 +22,10 @@
 #include <time.h>
 #include <sys/time.h>
 #if !defined(WIN32)
+#if !defined(NOKIA_S60) /* the phone owns its clock */
 #include <sys/ioctl.h>
-#if !defined(__APPLE__) && !defined(N3DS)
+#endif
+#if !defined(__APPLE__) && !defined(N3DS) && !defined(NOKIA_S60)
 #include <linux/rtc.h>
 #endif
 #include <fcntl.h>
@@ -48,7 +50,8 @@ int rtc_read_datetime(struct tm *tm)
 
 int rtc_write_datetime(const struct tm *tm)
 {
-#if !defined(WIN32) && !defined(__APPLE__) && !defined(N3DS)
+#if !defined(WIN32) && !defined(__APPLE__) && !defined(N3DS) && \
+    !defined(NOKIA_S60)
     struct timeval tv;
     struct tm *tm_time;
 

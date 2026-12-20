@@ -1,0 +1,25 @@
+; Rockbox for Symbian S60 - installation package
+; Copyright (C) 2026 Kevin LeBlanc (eggplant48)
+;
+; Build:   makesis rockbox.pkg rockbox.sis
+; Sign:    signsis rockbox.sis rockbox_signed.sis mycert.cer mykey.key
+; (packaging/symbian/build-sis.sh does both)
+
+&EN
+
+; name, UID3, version
+#{"Rockbox"},(0xE0F60790),0,1,0
+
+; localised and unique vendor
+%{"Caution Interactive"}
+:"Caution Interactive"
+
+; S60 3rd Edition and later (covers FP1, FP2 and 5th Edition)
+[0x101F7961],0,0,0,{"Series60ProductID"}
+
+; The Open C/C++ runtime (pips_s60_1_7_ss.sis from the SDK's Open C plug-in)
+; must be installed on the phone first.
+
+"$(EPOCROOT)epoc32\release\gcce\urel\rockbox.exe"                 -"!:\sys\bin\rockbox.exe"
+"$(EPOCROOT)epoc32\data\z\resource\apps\rockbox.rsc"              -"!:\resource\apps\rockbox.rsc"
+"$(EPOCROOT)epoc32\data\z\private\10003a3f\apps\rockbox_reg.rsc"  -"!:\private\10003a3f\import\apps\rockbox_reg.rsc"

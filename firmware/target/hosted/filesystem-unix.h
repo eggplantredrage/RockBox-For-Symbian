@@ -42,12 +42,20 @@
 #define os_stat         stat
 #define os_fstat        fstat
 #define os_fstatat      fstatat
+#ifdef NOKIA_S60 /* Open C: no links, see symbian/filesystem-s60.c */
+#define os_lstat        s60_lstat
+#else
 #define os_lstat        lstat
+#endif
 #define os_fsync        fsync
 #define os_ftruncate    ftruncate
 #define os_remove       remove
 #define os_rename       rename
+#ifdef NOKIA_S60
+#define os_readlink     s60_readlink
+#else
 #define os_readlink     readlink
+#endif
 #ifndef os_read
 #define os_read         read
 #endif

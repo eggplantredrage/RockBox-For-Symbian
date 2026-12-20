@@ -38,6 +38,9 @@ struct regs
 #elif defined(N3DS)
   /* Threads call into newlib and libctru, give them room */
   #define DEFAULT_STACK_SIZE 0x4000 /* Bytes */
+#elif defined(NOKIA_S60)
+  /* Threads call into Open C and the Symbian file server client */
+  #define DEFAULT_STACK_SIZE 0x4000 /* Bytes */
 #else
   #define DEFAULT_STACK_SIZE 0x1000 /* Bytes */
 #endif

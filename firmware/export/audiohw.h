@@ -229,6 +229,8 @@ struct sound_settings_info
 #include "atj213x-codec.h"
 #elif (CONFIG_PLATFORM & PLATFORM_ANDROID)
 #include "android_codec.h"
+#elif defined(HAVE_S60_AUDIO)
+#include "s60_codec.h"
 #elif ((CONFIG_PLATFORM & PLATFORM_SDL) | defined(RG_NANO))
 #include "sdl_codec.h"
 #elif defined(DX50)

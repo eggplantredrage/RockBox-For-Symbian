@@ -24,7 +24,7 @@ target/hosted/rtc.c
 #endif
 
 #if (CONFIG_PLATFORM & PLATFORM_ANDROID) == 0 && \
-    !defined(DX50) && !defined(DX90) && \
+    !defined(DX50) && !defined(DX90) && !defined(NOKIA_S60) && \
     (defined(DEBUG) || defined(SIMULATOR) || defined(N3DS) || defined(SONY_PSP)) /* sim should define DEBUG instead */
 target/hosted/debug-hosted.c
 #endif
@@ -2232,6 +2232,24 @@ target/hosted/android/android-codec.c
 target/hosted/android/app/button-application.c
 #endif
 #endif
+
+#ifdef NOKIA_S60
+/* Symbian S60 application (Rockbox core side, plain C on Open C) */
+target/hosted/symbian/kernel-s60.c
+target/hosted/symbian/system-s60.c
+target/hosted/symbian/lcd-s60.c
+target/hosted/symbian/button-s60.c
+target/hosted/symbian/pcm-s60.c
+target/hosted/symbian/backlight-s60.c
+target/hosted/symbian/filesystem-s60.c
+target/hosted/symbian/lc-s60.c
+#if CONFIG_TUNER
+target/hosted/symbian/tuner-s60.c
+#endif
+#ifdef DEBUG
+target/hosted/symbian/debug-s60.c
+#endif
+#endif /* NOKIA_S60 */
 
 #if defined(DX50) || defined(DX90)
 drivers/lcd-memframe.c

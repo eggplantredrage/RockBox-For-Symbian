@@ -187,7 +187,10 @@ tagcache.c
 #ifdef HAVE_TOUCHSCREEN
 keymaps/keymap-touchscreen.c
 #endif
-#if (CONFIG_KEYPAD == IRIVER_H100_PAD) \
+#if defined(NOKIA_S60)
+/* S60 phones use the PSP button set (for the plugins) but their own map */
+keymaps/keymap-s60.c
+#elif (CONFIG_KEYPAD == IRIVER_H100_PAD) \
     || (CONFIG_KEYPAD == IRIVER_H300_PAD)
 keymaps/keymap-h1x0_h3x0.c
 #elif ((CONFIG_KEYPAD == IPOD_4G_PAD) \

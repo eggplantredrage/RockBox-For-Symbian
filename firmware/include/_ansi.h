@@ -64,4 +64,10 @@
 #endif
 #endif
 
+/* Hosted builds can pick this header up instead of the C library's own
+ * _ansi.h (e.g. newlib, Open C), whose headers then expect this one */
+#ifndef _ATTRIBUTE
+#define _ATTRIBUTE(attrs) __attribute__ (attrs)
+#endif
+
 #endif /* __ANSIDECL_H__ */

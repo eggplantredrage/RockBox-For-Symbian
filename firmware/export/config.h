@@ -99,6 +99,7 @@
 #define STFM1000   0x100 /* Sigmatel */
 #define LV24230LP  0x200 /* Sanyo */
 #define RBVP_TUNER 0x400 /* Rockbox virtual platform */
+#define S60_TUNER  0x800 /* Symbian S60 Radio Utility API */
 
 /* CONFIG_CPU */
 #define MCF5249      5249
@@ -678,6 +679,8 @@ Lyre prototype 1 */
 #include "config/irivere150.h"
 #elif defined(SONY_PSP)
 #include "config/sonypsp.h"
+#elif defined(NOKIA_6790)
+#include "config/nokia6790.h"
 #elif defined(HIBY_R1_NATIVE)
 #include "config/hibyr1native.h"
 #else

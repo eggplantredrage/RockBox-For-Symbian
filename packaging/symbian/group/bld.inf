@@ -1,0 +1,8 @@
+// Rockbox for Symbian S60 - build description
+// Copyright (C) 2026 Kevin LeBlanc (eggplant48)
+
+PRJ_PLATFORMS
+GCCE
+
+PRJ_MMPFILES
+rockbox.mmp

@@ -1018,6 +1018,91 @@ pspsdkcc () {
 }
 
 
+s60cc () {
+    # Rockbox as a Symbian S60 3rd/5th Edition application.
+    #
+    # The Rockbox core is plain C compiled with a modern arm-none-eabi-gcc
+    # for the Symbian ARMV5 EABI (ARMv5TE, soft float, int-sized enums,
+    # 16-bit wchar_t). It ends up as one static library that the S60 SDK
+    # (GCCE + elf2e32, e.g. through GnuPoc) links into the .exe together
+    # with the C++ application shell. See packaging/symbian/README.
+    if [ -z "$EPOCROOT" ]; then
+        echo "ERROR: You need an S60 SDK (3rd Edition FP2 for the 6790 Surge)"
+        echo "installed, e.g. with GnuPoc, and EPOCROOT pointing at the"
+        echo "directory that contains epoc32/ (with a trailing slash)."
+        exit
+    fi
+    if [ ! -d "${EPOCROOT}epoc32/include/stdapis" ]; then
+        echo "ERROR: ${EPOCROOT}epoc32/include/stdapis not found."
+        echo "Install the Open C/C++ plug-in into the SDK first."
+        exit
+    fi
+
+    prefixtools "${S60_CROSS:-arm-none-eabi-}"
+
+    arch="arm"
+    arch_version="5"
+    arch_profile="classic"
+
+    S60INC="${EPOCROOT}epoc32/include"
+
+    GCCOPTS=`echo $CCOPTS | sed -e s/\ -ffreestanding// -e s/\ -nostdlib//`
+    if [ "yes" = "$use_debug" ]; then
+        GCCOPTS=`echo $GCCOPTS | sed -e s/\ -Os/\ -Og/`
+    fi
+
+    # Symbian ARMV5 ABI
+    GCCOPTS="$GCCOPTS -march=armv5te -mtune=arm1136j-s -marm -mthumb-interwork"
+    GCCOPTS="$GCCOPTS -mfloat-abi=soft -fno-short-enums -fshort-wchar"
+    GCCOPTS="$GCCOPTS -mno-unaligned-access -ffunction-sections"
+    # Rockbox's inline asm is unified syntax (GCC 8+; arch is set by hand
+    # here, so the generic check further down doesn't add this)
+    GCCOPTS="$GCCOPTS -masm-syntax-unified"
+    GCCOPTS="$GCCOPTS -fno-builtin -g -Wno-unused-result"
+    # Open C (PIPS) headers and the defines the S60 SDK would set
+    GCCOPTS="$GCCOPTS -nostdinc -isystem $S60INC/stdapis"
+    GCCOPTS="$GCCOPTS -isystem $S60INC"
+    GCCOPTS="$GCCOPTS -isystem `${CC} -print-file-name=include`"
+    GCCOPTS="$GCCOPTS -D__SYMBIAN32__ -D__EPOC32__ -D__MARM__ -D__MARM_ARMV5__"
+    GCCOPTS="$GCCOPTS -D__EABI__ -D__GCCE__ -D_UNICODE -D__SUPPORT_CPP_EXCEPTIONS__"
+    GCCOPTS="$GCCOPTS -D__S60_3X__ -D__SERIES60_3X__"
+    # the prefix header and platform variant every SDK compile gets
+    # (as --include=, so tools/root.make can keep it out of the
+    # preprocessing of SOURCES files)
+    if [ -f "$S60INC/gcce/gcce.h" ]; then
+        GCCOPTS="$GCCOPTS --include=$rootdir/firmware/target/hosted/symbian/s60-prefix.h"
+    fi
+    # tools/root.make keeps the prefix header out of preprocessing-only
+    # steps (source lists, feature lists, asm defs); these two are all
+    # the Open C headers need there
+    GCCOPTS="$GCCOPTS -DIMPORT_C= -DEXPORT_C="
+    if [ -f "$S60INC/variant/symbian_os.hrh" ]; then
+        GCCOPTS="$GCCOPTS -D__PRODUCT_INCLUDE__=\\\"$S60INC/variant/symbian_os.hrh\\\""
+    fi
+
+    GCCOPTIMIZE="-fomit-frame-pointer"
+
+    # codecs and plugins: plain ELF shared objects, loaded by lc-s60.c
+    SHARED_CFLAGS="-fPIC -fvisibility=hidden"
+    SHARED_LDFLAGS="-shared -nostdlib -Wl,--hash-style=sysv -lgcc"
+
+    # the core is not linked here (packaging/symbian/symbian.make makes a
+    # static library of it)
+    LDOPTS=""
+    GLOBAL_LDOPTS=""
+
+    # Rockbox's own ARM scheduler (asm/arm/thread-classic.c)
+    thread_support="ASSEMBLER_THREADS"
+
+    endian="little"
+    ARG_PREFIX=""
+    rbdir="/.rockbox"
+
+    # also on the command line: some files test it before config.h
+    extradefines="-DNOKIA_S60"
+}
+
+
 do_bootloader() {
       appsdir='$(ROOTDIR)/bootloader'
       apps="bootloader"
@@ -1784,6 +1869,7 @@ cat <<EOF
  222) NWZ-E450 series      200) SDL (Generic)    232) 770C
  223) NWZ-E460 series      201) Android (ARM)    233) 800
  224) NWZ-E470 series      209) Anbernic RG Nano 234) 960
+                           202) Nokia Surge (S60)
  225) NWZ-E580 series
  226) NWZ-A10 series       ==AGPTek==            ==AIGO==
  227) NW-A20 series        239) Rocker (native)  245) Eros Q / K (hosted)
@@ -3398,6 +3484,29 @@ fi
     t_cpu="hosted"
     t_manufacturer="android"
     t_model="app"
+    ;;
+
+   202|nokia6790|surge)
+    application="yes"
+    target_id=134
+    modelname="nokia6790"
+    app_type="symbian-s60"
+    target="NOKIA_6790"
+    memory=8
+    uname=`uname`
+    s60cc
+    tool="cp "
+    boottool="cp "
+    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+    bmp2rb_native="$rootdir/tools/bmp2rb -f 4"
+    output="librockbox-s60.a"
+    bootoutput="librockbox-s60.a"
+    appextra=""
+    plugins="yes"
+    # architecture, manufacturer and model for the target-tree build
+    t_cpu="hosted"
+    t_manufacturer="symbian"
+    t_model="s60"
     ;;
 
    144|samsungypr0)

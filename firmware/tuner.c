@@ -103,6 +103,12 @@ void tuner_init(void)
                         rbvp_tuner_get,
                         rbvp_tuner_init())
     #endif
+    #if (CONFIG_TUNER & S60_TUNER)
+        TUNER_TYPE_CASE(S60_TUNER,
+                        s60_tuner_set,
+                        s60_tuner_get,
+                        s60_tuner_init())
+    #endif
     #if (CONFIG_TUNER & STFM1000)
         TUNER_TYPE_CASE(STFM1000,
                         stfm1000_set,

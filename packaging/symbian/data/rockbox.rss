@@ -1,0 +1,30 @@
+// Rockbox for Symbian S60 - application resources
+// Copyright (C) 2026 Kevin LeBlanc (eggplant48)
+
+NAME RBOX
+
+#include <eikon.rh>
+#include <avkon.rh>
+#include <avkon.rsg>
+#include <appinfo.rh>
+
+RESOURCE RSS_SIGNATURE { }
+
+RESOURCE TBUF r_default_document_name { buf = ""; }
+
+// no menu bar, no softkey labels: Rockbox draws the whole screen
+RESOURCE EIK_APP_INFO
+{
+}
+
+RESOURCE LOCALISABLE_APP_INFO r_rockbox_localisable_app_info
+{
+    short_caption = "Rockbox";
+    caption_and_icon = CAPTION_AND_ICON_INFO
+    {
+        caption = "Rockbox";
+        // TODO: icon. Build rockbox_aif.mif from an SVG-Tiny with mifconv
+        // and set number_of_icons = 1 / icon_file = "\\resource\\apps\\rockbox_aif.mif"
+        number_of_icons = 0;
+    };
+}

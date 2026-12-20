@@ -1,0 +1,70 @@
+// Rockbox for Symbian S60 - application shell
+// Copyright (C) 2026 Kevin LeBlanc (eggplant48)
+//
+// The Rockbox core comes in as one static library (rockboxcore.lib),
+// built by Rockbox's make and copied into epoc32\release\armv5\urel by
+// packaging/symbian/symbian.make.
+
+TARGET          rockbox.exe
+TARGETTYPE      exe
+UID             0x100039CE 0xE0F60790
+SECUREID        0xE0F60790
+VENDORID        0
+
+// reading/writing the memory card's public area needs no capability;
+// these two are user-grantable and fine for a self-signed sis
+CAPABILITY      ReadUserData WriteUserData
+
+// 80 kB is the most Symbian allows for the main thread; Rockbox runs on
+// its own pthread with a bigger stack (system-s60.c)
+EPOCSTACKSIZE   0x14000
+// Rockbox's audio buffer is static data, not heap; the heap mostly holds
+// the shell, Open C and the codec/plugin loader's bookkeeping
+EPOCHEAPSIZE    0x100000 0x2000000
+
+LANG            SC
+
+SOURCEPATH      ..\src
+SOURCE          s60app.cpp
+SOURCE          s60audio.cpp
+SOURCE          s60radio.cpp
+SOURCE          s60signal.cpp
+SOURCE          s60sys.cpp
+
+USERINCLUDE     ..\src
+USERINCLUDE     ..\..\..\firmware\target\hosted\symbian
+
+SYSTEMINCLUDE   \epoc32\include
+SYSTEMINCLUDE   \epoc32\include\stdapis
+SYSTEMINCLUDE   \epoc32\include\mmf\common
+
+SOURCEPATH      ..\data
+START RESOURCE  rockbox.rss
+HEADER
+TARGETPATH      \resource\apps
+END
+
+START RESOURCE  rockbox_reg.rss
+TARGETPATH      \private\10003a3f\apps
+END
+
+STATICLIBRARY   rockboxcore.lib
+
+LIBRARY         euser.lib
+LIBRARY         efsrv.lib
+LIBRARY         apparc.lib
+LIBRARY         cone.lib
+LIBRARY         eikcore.lib
+LIBRARY         eikcoctl.lib
+LIBRARY         avkon.lib
+LIBRARY         aknnotify.lib
+LIBRARY         ws32.lib
+LIBRARY         fbscli.lib
+LIBRARY         gdi.lib
+LIBRARY         mediaclientaudiostream.lib
+LIBRARY         remconcoreapi.lib
+LIBRARY         remconinterfacebase.lib
+// Open C, used by the Rockbox core
+LIBRARY         libc.lib
+LIBRARY         libm.lib
+LIBRARY         libpthread.lib

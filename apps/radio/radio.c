@@ -96,6 +96,12 @@
 #define FM_NEXT_PRESET
 #define FM_RECORD
 
+#elif defined(NOKIA_S60)
+#define FM_PRESET
+#define FM_MODE
+#define FM_NEXT_PRESET
+#define FM_PREV_PRESET
+
 #endif
 
 static int curr_freq; /* current frequency in Hz */

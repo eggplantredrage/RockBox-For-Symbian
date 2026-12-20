@@ -70,6 +70,11 @@ extern unsigned char codecbuf[];
 
 static size_t codec_size;
 
+#ifdef NOKIA_S60
+/* ci is writable data: Symbian can't patch DLL addresses into it */
+#include "s60-ci-libc.h"
+#endif
+
 struct codec_api ci = {
 
     0,    /* filesize */

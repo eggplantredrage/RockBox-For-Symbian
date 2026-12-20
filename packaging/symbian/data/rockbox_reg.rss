@@ -1,0 +1,17 @@
+// Rockbox for Symbian S60 - application registration
+// Copyright (C) 2026 Kevin LeBlanc (eggplant48)
+
+#include <appinfo.rh>
+#include <rockbox.rsg>
+
+UID2 KUidAppRegistrationResourceFile
+UID3 0xE0F60790
+
+RESOURCE APP_REGISTRATION_INFO
+{
+    app_file = "rockbox";
+    localisable_resource_file = "\\resource\\apps\\rockbox";
+    localisable_resource_id = R_ROCKBOX_LOCALISABLE_APP_INFO;
+    embeddability = KAppNotEmbeddable;
+    newfile = KAppDoesNotSupportNewFile;
+}

@@ -154,6 +154,11 @@ extern int (*tuner_get)(int setting);
 #include "stfm1000.h"
 #endif
 
+/* Symbian S60 phones */
+#if (CONFIG_TUNER & S60_TUNER)
+#include "s60-tuner.h"
+#endif
+
 #if defined(SIMULATOR)
 #undef tuner_set
 int tuner_set(int setting, int value);
